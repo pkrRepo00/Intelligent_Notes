@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
@@ -322,8 +323,8 @@ ${formattedNotesInput}`;
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+  app.listen(PORT, process.env.HOST || "127.0.0.1", () => {
+    console.log(`Server running on http://${process.env.HOST || "127.0.0.1"}:${PORT}`);
   });
 }
 
